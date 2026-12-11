@@ -1,4 +1,4 @@
-const CACHE='hau-qr-player-v1';
+const CACHE='hau-qr-player-v2';
 const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
