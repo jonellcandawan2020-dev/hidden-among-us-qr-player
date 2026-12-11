@@ -14,7 +14,7 @@
     .room{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b0a0e;border:1px solid #30242a;border-radius:12px;margin-bottom:20px}.room small{color:var(--muted);letter-spacing:.12em}.room strong{color:#ff6570;letter-spacing:.18em;font-size:18px}
     label{display:block;font-size:12px;color:#d7cbd0;letter-spacing:.1em;margin:17px 0 8px;font-weight:700}input{width:100%;padding:15px;border-radius:11px;border:1px solid #46333a;background:#0b0a0e;color:white;font-size:16px;outline:none}input:focus{border-color:var(--red)}
     .avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avatar{border:1px solid #46333a;border-radius:10px;background:#0d0b10;padding:10px 0;font-size:25px;cursor:pointer}.avatar[aria-pressed=true]{border:2px solid #ff4a58;background:#35151c}
-    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}
+    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}.question-card{margin-top:18px;padding:20px 16px;border:1px solid #65404a;border-radius:14px;background:linear-gradient(145deg,#201820,#100e13);text-align:left}.question-card h3{font-size:19px;line-height:1.4;margin:10px 0 14px}.question-card .category{color:#ff6974;font-size:11px;letter-spacing:.18em;font-weight:800}.question-card .option{padding:10px 12px;margin:7px 0;border:1px solid #3c3038;border-radius:9px;background:#0b0a0e;color:#f5edef;font-size:14px}.question-card .secret{margin-top:14px;padding:12px;border:1px solid #e04451;border-radius:9px;background:#3b1018;color:#fff;font-weight:800}.timer{margin-top:14px;text-align:center;color:#ff6974;font-size:24px;font-weight:900;letter-spacing:.08em}
   </style>
 </head>
 <body>
@@ -44,7 +44,7 @@
       <strong id="roleName">CIVILIAN</strong>
       <p id="roleDescription">Keep your role secret. Do not show your screen to other players.</p>
     </div>
-    <p class="note">Keep this page open. Do not close or refresh it while playing.</p>
+    <section id="questionCard" class="question-card hidden"><div class="category" id="questionCategory"></div><h3 id="questionText"></h3><div id="questionOptions"></div><div id="secretAnswer" class="secret hidden"></div><div class="timer" id="discussionTimer">02:00</div><p class="note">Discuss the question with the group. Keep your screen private.</p></section>\n    <p class="note">Keep this page open. Do not close or refresh it while playing.</p>
   </section>
 </main>
 <script src="./firebase-config.js"></script>
@@ -99,22 +99,36 @@ function watchForRole(identity){
         document.getElementById('waitingMessage').textContent='The host has closed this room.';
         return;
       }
-      if(roomStatus==='ROLE_REVEAL'){
+      if(roomStatus==='ROLE_REVEAL' || roomStatus==='DISCUSSION'){
         const player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
         if(player?.role){
           const role=String(player.role).toUpperCase();
           const card=document.getElementById('roleReveal');
           card.classList.remove('hidden','impostor','civilian');
           card.classList.add(role==='IMPOSTOR'?'impostor':'civilian');
-          document.getElementById('waitingTitle').textContent='THE GAME HAS STARTED';
+          document.getElementById('waitingTitle').textContent=roomStatus==='DISCUSSION'?'DISCUSSION PHASE':'THE GAME HAS STARTED';
           document.getElementById('waitingMessage').classList.add('hidden');
           document.getElementById('roleName').textContent=role==='IMPOSTOR'?'IMPOSTOR':'CIVILIAN';
           document.getElementById('roleDescription').textContent=role==='IMPOSTOR'?'You are the Impostor. Keep your identity secret.':'You are a Civilian. Keep your identity secret.';
-          return;
+        }
+      }
+      if(roomStatus==='DISCUSSION'){
+        const q=await dbGet('qrRooms/'+room+'/question',identity.idToken);
+        const privateAnswer=await dbGet('qrRooms/'+room+'/secretAnswers/'+identity.uid,identity.idToken);
+        if(q){
+          document.getElementById('questionCard').classList.remove('hidden');
+          document.getElementById('questionCategory').textContent=q.category||'SECRET QUESTION';
+          document.getElementById('questionText').textContent=q.text||'Question unavailable';
+          const options=document.getElementById('questionOptions');options.replaceChildren();
+          Object.entries(q.options||{}).forEach(([key,value])=>{const item=document.createElement('div');item.className='option';item.textContent=key+'. '+value;options.appendChild(item)});
+          const secret=document.getElementById('secretAnswer');
+          if(privateAnswer){secret.textContent='YOUR SECRET ANSWER: '+privateAnswer+' — '+(q.options?.[privateAnswer]||'');secret.classList.remove('hidden')}else{secret.classList.add('hidden')}
+          const seconds=Math.max(0,Math.ceil(((await dbGet('qrRooms/'+room+'/discussionDeadline',identity.idToken))||Date.now())-Date.now())/1000);
+          const whole=Math.ceil(seconds);document.getElementById('discussionTimer').textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
         }
       }
     }catch(e){}
-    setTimeout(poll,2000);
+    setTimeout(poll,1000);
   };
   poll();
 }
