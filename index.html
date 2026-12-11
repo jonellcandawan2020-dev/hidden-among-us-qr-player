@@ -108,8 +108,9 @@ function watchForRole(identity){
         document.getElementById('waitingMessage').textContent='The host has closed this room.';
         return;
       }
+      let player=null;
       if(['ROLE_REVEAL','DISCUSSION','ANSWERING','ANSWERS_LOCKED'].includes(roomStatus)){
-        const player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
+        player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
         if(player?.role){
           const role=String(player.role).toUpperCase();
           const card=document.getElementById('roleReveal');
