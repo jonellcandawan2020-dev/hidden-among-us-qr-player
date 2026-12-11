@@ -109,20 +109,20 @@ function watchForRole(identity){
         return;
       }
       let player=null;
-      if(['ROLE_REVEAL','DISCUSSION','ANSWERING','ANSWERS_LOCKED'].includes(roomStatus)){
+      if(['ROLE_REVEAL','DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
         player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
         if(player?.role){
           const role=String(player.role).toUpperCase();
           const card=document.getElementById('roleReveal');
           card.classList.remove('hidden','impostor','civilian');
           card.classList.add(role==='IMPOSTOR'?'impostor':'civilian');
-          document.getElementById('waitingTitle').textContent=roomStatus==='ROLE_REVEAL'?'THE GAME HAS STARTED':roomStatus==='DISCUSSION'?'DISCUSSION PHASE':roomStatus==='ANSWERING'?'CHOOSE YOUR ANSWER':'ANSWERS LOCKED';
+          document.getElementById('waitingTitle').textContent=roomStatus==='ROLE_REVEAL'?'THE GAME HAS STARTED':roomStatus==='DISCUSSION'?'DISCUSSION PHASE':roomStatus==='ANSWERING'?'CHOOSE YOUR ANSWER':roomStatus==='TASK_SUCCESS'?'TASK SUCCESS':roomStatus==='TIE_RESULT'?'NO MAJORITY / TIE':roomStatus==='WRONG_ANSWER'?'TASK FAILED':'ANSWERS LOCKED';
           document.getElementById('waitingMessage').classList.add('hidden');
           document.getElementById('roleName').textContent=role==='IMPOSTOR'?'IMPOSTOR':'CIVILIAN';
           document.getElementById('roleDescription').textContent=role==='IMPOSTOR'?'You are the Impostor. Keep your identity secret.':'You are a Civilian. Keep your identity secret.';
         }
       }
-      if(['DISCUSSION','ANSWERING','ANSWERS_LOCKED'].includes(roomStatus)){
+      if(['DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
         const q=await dbGet('qrRooms/'+room+'/question',identity.idToken);
         const privateAnswer=await dbGet('qrRooms/'+room+'/secretAnswers/'+identity.uid,identity.idToken);
         if(q){
@@ -166,6 +166,15 @@ function watchForRole(identity){
             timer.textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
             phaseNote.textContent='Choose one answer before the 1-minute timer ends.';
             answerStatus.textContent=existing?'ANSWER LOCKED • WAITING FOR OTHER PLAYERS':'TAP ONE ANSWER TO SUBMIT';
+          }else if(['TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
+            timer.textContent='RESULT';
+            const majority=await dbGet('qrRooms/'+room+'/majorityAnswer',identity.idToken)||'';
+            const correct=await dbGet('qrRooms/'+room+'/revealedCorrectAnswer',identity.idToken)||'';
+            const successfulTasks=await dbGet('qrRooms/'+room+'/successfulTasks',identity.idToken)||0;
+            const majorityText=majority?(majority+'. '+(q.options?.[majority]||'')):'No majority answer';
+            const correctText=correct?(correct+'. '+(q.options?.[correct]||'')):'Unavailable';
+            phaseNote.textContent=roomStatus==='TASK_SUCCESS'?'TASK SUCCESS — the majority answer is correct.':roomStatus==='TIE_RESULT'?'TIE — no majority, so this task does not count.':'TASK FAILED — the majority answer is incorrect.';
+            answerStatus.textContent='MAJORITY: '+majorityText+' • CORRECT: '+correctText+' • SUCCESSFUL TASKS: '+successfulTasks+'/12';
           }else{
             timer.textContent='00:00';
             phaseNote.textContent='The host has locked all answers for this question.';
