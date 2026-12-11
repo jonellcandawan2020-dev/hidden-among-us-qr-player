@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0e">
+  <title>HIDDEN AMONG US — QR JOIN</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <style>
+    :root{color-scheme:dark;--bg:#0a0a0e;--panel:#151219;--red:#dc2330;--muted:#aaa2aa;--line:#38252b}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#38151d 0%,var(--bg) 58%);color:#f7f3f4;font-family:Arial,sans-serif;display:flex;justify-content:center;padding:24px 16px}
+    main{width:min(100%,460px);margin:auto}.eyebrow{text-align:center;color:#e65a64;font-size:11px;letter-spacing:.24em;font-weight:800}.brand{text-align:center;font-size:clamp(27px,8vw,38px);font-weight:900;letter-spacing:.06em;margin:9px 0 5px}.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 24px}
+    .panel{background:linear-gradient(155deg,#1b171d,#100e13);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0008}
+    .room{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b0a0e;border:1px solid #30242a;border-radius:12px;margin-bottom:20px}.room small{color:var(--muted);letter-spacing:.12em}.room strong{color:#ff6570;letter-spacing:.18em;font-size:18px}
+    label{display:block;font-size:12px;color:#d7cbd0;letter-spacing:.1em;margin:17px 0 8px;font-weight:700}input{width:100%;padding:15px;border-radius:11px;border:1px solid #46333a;background:#0b0a0e;color:white;font-size:16px;outline:none}input:focus{border-color:var(--red)}
+    .avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avatar{border:1px solid #46333a;border-radius:10px;background:#0d0b10;padding:10px 0;font-size:25px;cursor:pointer}.avatar[aria-pressed=true]{border:2px solid #ff4a58;background:#35151c}
+    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">THE RED FILE • PRIVATE SESSION</div>
+  <h1 class="brand">HIDDEN AMONG US</h1>
+  <p class="sub">PLAYER REGISTRATION</p>
+  <section class="panel" id="joinPanel">
+    <div class="room"><small>ROOM CODE</small><strong id="roomCode">------</strong></div>
+    <label for="playerName">YOUR PLAYER NAME</label>
+    <input id="playerName" maxlength="18" autocomplete="nickname" placeholder="Enter your name">
+    <label>CHOOSE YOUR AVATAR</label>
+    <div class="avatars" id="avatars">
+      <button class="avatar" type="button" aria-pressed="true">🕵️</button><button class="avatar" type="button" aria-pressed="false">🎭</button><button class="avatar" type="button" aria-pressed="false">🦊</button><button class="avatar" type="button" aria-pressed="false">🐺</button><button class="avatar" type="button" aria-pressed="false">👤</button><button class="avatar" type="button" aria-pressed="false">🧩</button>
+    </div>
+    <button class="join" id="joinButton">JOIN GAME</button>
+    <p class="status" id="status" role="status"></p>
+    <p class="note">No Google account or password needed. Your temporary player identity is used only for this game session.</p>
+  </section>
+  <section class="panel waiting hidden" id="waitingPanel">
+    <div class="big" id="chosenAvatar">🕵️</div>
+    <h2>YOU'RE IN THE LOBBY</h2>
+    <p><span class="pulse"></span>Waiting for the host to start the game.</p>
+    <p id="welcome"></p>
+    <p class="note">Keep this page open. Do not close or refresh it while waiting.</p>
+  </section>
+</main>
+<script src="./firebase-config.js"></script>
+<script>
+const DB=window.QR_FIREBASE;
+const room=new URLSearchParams(location.search).get('room')?.trim().toUpperCase()||'';
+const codeEl=document.getElementById('roomCode'),statusEl=document.getElementById('status'),joinBtn=document.getElementById('joinButton');
+codeEl.textContent=room||'NO CODE';
+let avatar='🕵️';
+document.querySelectorAll('.avatar').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.avatar').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');avatar=b.textContent.trim()}));
+function message(s){statusEl.textContent=s}
+async function anonymousIdentity(){
+  let saved;try{saved=JSON.parse(localStorage.getItem('hau_qr_identity')||'null')}catch{}
+  if(saved?.refreshToken){
+    const refreshed=await fetch('https://securetoken.googleapis.com/v1/token?key='+DB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:saved.refreshToken})});
+    if(refreshed.ok){const x=await refreshed.json();const id={uid:x.user_id,idToken:x.id_token,refreshToken:x.refresh_token};localStorage.setItem('hau_qr_identity',JSON.stringify(id));return id}
+  }
+  const response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+DB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
+  if(!response.ok)throw new Error('Could not create a temporary player identity.');
+  const x=await response.json();const id={uid:x.localId,idToken:x.idToken,refreshToken:x.refreshToken};localStorage.setItem('hau_qr_identity',JSON.stringify(id));return id;
+}
+async function dbGet(path,token){
+  const r=await fetch(DB.databaseURL+'/'+path+'.json?auth='+encodeURIComponent(token));
+  if(!r.ok)throw new Error('Could not check this room.');return r.json();
+}
+async function join(){
+  if(!room||!/^[A-Z0-9]{4,8}$/.test(room)){message('Invalid room QR code. Ask the host for a new QR code.');return}
+  const name=document.getElementById('playerName').value.trim();
+  if(name.length<2){message('Please enter a name with at least 2 characters.');return}
+  joinBtn.disabled=true;message('CONNECTING TO THE GAME…');
+  try{
+    const identity=await anonymousIdentity();
+    const hostUid=await dbGet('qrRooms/'+room+'/hostUid',identity.idToken);
+    const roomStatus=await dbGet('qrRooms/'+room+'/status',identity.idToken);
+    if(!hostUid||roomStatus!=='LOBBY')throw new Error('This room is unavailable or the host has already started.');
+    const profile={name,avatar,joinedAt:Date.now(),online:true};
+    const write=await fetch(DB.databaseURL+'/qrRooms/'+room+'/players/'+identity.uid+'.json?auth='+encodeURIComponent(identity.idToken),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(profile)});
+    if(!write.ok)throw new Error('Could not join. The room may be full or closed.');
+    document.getElementById('joinPanel').classList.add('hidden');
+    document.getElementById('waitingPanel').classList.remove('hidden');
+    document.getElementById('chosenAvatar').textContent=avatar;
+    document.getElementById('welcome').textContent='Welcome, '+name+'. Room '+room+'.';
+  }catch(e){message(e.message||'Something went wrong. Please try again.');joinBtn.disabled=false}
+}
+joinBtn.addEventListener('click',join);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+if(!room){joinBtn.disabled=true;message('Open this page by scanning the host QR code.')}
+</script>
+</body>
+</html>
