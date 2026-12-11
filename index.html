@@ -14,7 +14,7 @@
     .room{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b0a0e;border:1px solid #30242a;border-radius:12px;margin-bottom:20px}.room small{color:var(--muted);letter-spacing:.12em}.room strong{color:#ff6570;letter-spacing:.18em;font-size:18px}
     label{display:block;font-size:12px;color:#d7cbd0;letter-spacing:.1em;margin:17px 0 8px;font-weight:700}input{width:100%;padding:15px;border-radius:11px;border:1px solid #46333a;background:#0b0a0e;color:white;font-size:16px;outline:none}input:focus{border-color:var(--red)}
     .avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avatar{border:1px solid #46333a;border-radius:10px;background:#0d0b10;padding:10px 0;font-size:25px;cursor:pointer}.avatar[aria-pressed=true]{border:2px solid #ff4a58;background:#35151c}
-    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}.question-card{margin-top:18px;padding:20px 16px;border:1px solid #65404a;border-radius:14px;background:linear-gradient(145deg,#201820,#100e13);text-align:left}.question-card h3{font-size:19px;line-height:1.4;margin:10px 0 14px}.question-card .category{color:#ff6974;font-size:11px;letter-spacing:.18em;font-weight:800}.question-card .option{margin:7px 0}.question-card .option button{width:100%;padding:13px 12px;text-align:left;border:1px solid #3c3038;border-radius:9px;background:#0b0a0e;color:#f5edef;font-size:14px}.question-card .option button:disabled{opacity:.65}.question-card .option button.selected{border-color:#50d58a;background:#10251b}.question-card .secret{margin-top:14px;padding:12px;border:1px solid #e04451;border-radius:9px;background:#3b1018;color:#fff;font-weight:800}.timer{margin-top:14px;text-align:center;color:#ff6974;font-size:24px;font-weight:900;letter-spacing:.08em}
+    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}.question-card{margin-top:18px;padding:20px 16px;border:1px solid #65404a;border-radius:14px;background:linear-gradient(145deg,#201820,#100e13);text-align:left}.question-card h3{font-size:19px;line-height:1.4;margin:10px 0 14px}.question-card .category{color:#ff6974;font-size:11px;letter-spacing:.18em;font-weight:800}.question-card .option{margin:7px 0}.question-card .option button{width:100%;padding:13px 12px;text-align:left;border:1px solid #3c3038;border-radius:9px;background:#0b0a0e;color:#f5edef;font-size:14px}.question-card .option button:disabled{opacity:.65}.question-card .option button.selected{border-color:#50d58a;background:#10251b}.question-card .vote-option button{border-color:#70414a;background:#21141a}.question-card .vote-option button:disabled{opacity:.7}.question-card .vote-option button.selected{border-color:#f0bd54;background:#352512}.question-card .secret{margin-top:14px;padding:12px;border:1px solid #e04451;border-radius:9px;background:#3b1018;color:#fff;font-weight:800}.timer{margin-top:14px;text-align:center;color:#ff6974;font-size:24px;font-weight:900;letter-spacing:.08em}
   </style>
 </head>
 <body>
@@ -109,20 +109,20 @@ function watchForRole(identity){
         return;
       }
       let player=null;
-      if(['ROLE_REVEAL','DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
+      if(['ROLE_REVEAL','DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER','VOTING','VOTE_RESULT','CIVILIANS_WIN','IMPOSTOR_WIN'].includes(roomStatus)){
         player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
         if(player?.role){
           const role=String(player.role).toUpperCase();
           const card=document.getElementById('roleReveal');
           card.classList.remove('hidden','impostor','civilian');
           card.classList.add(role==='IMPOSTOR'?'impostor':'civilian');
-          document.getElementById('waitingTitle').textContent=roomStatus==='ROLE_REVEAL'?'THE GAME HAS STARTED':roomStatus==='DISCUSSION'?'DISCUSSION PHASE':roomStatus==='ANSWERING'?'CHOOSE YOUR ANSWER':roomStatus==='TASK_SUCCESS'?'TASK SUCCESS':roomStatus==='TIE_RESULT'?'NO MAJORITY / TIE':roomStatus==='WRONG_ANSWER'?'TASK FAILED':'ANSWERS LOCKED';
+          document.getElementById('waitingTitle').textContent=roomStatus==='ROLE_REVEAL'?'THE GAME HAS STARTED':roomStatus==='DISCUSSION'?'DISCUSSION PHASE':roomStatus==='ANSWERING'?'CHOOSE YOUR ANSWER':roomStatus==='TASK_SUCCESS'?'TASK SUCCESS':roomStatus==='TIE_RESULT'?'NO MAJORITY / TIE':roomStatus==='WRONG_ANSWER'?'TASK FAILED':roomStatus==='VOTING'?'EVICTION VOTING':roomStatus==='VOTE_RESULT'?'VOTE RESULT':roomStatus==='CIVILIANS_WIN'?'CIVILIANS WIN':roomStatus==='IMPOSTOR_WIN'?'IMPOSTOR WINS':'ANSWERS LOCKED';
           document.getElementById('waitingMessage').classList.add('hidden');
           document.getElementById('roleName').textContent=role==='IMPOSTOR'?'IMPOSTOR':'CIVILIAN';
           document.getElementById('roleDescription').textContent=role==='IMPOSTOR'?'You are the Impostor. Keep your identity secret.':'You are a Civilian. Keep your identity secret.';
         }
       }
-      if(['DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
+      if(['DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER','VOTING','VOTE_RESULT','CIVILIANS_WIN','IMPOSTOR_WIN'].includes(roomStatus)){
         const q=await dbGet('qrRooms/'+room+'/question',identity.idToken);
         const privateAnswer=await dbGet('qrRooms/'+room+'/secretAnswers/'+identity.uid,identity.idToken);
         if(q){
@@ -136,22 +136,49 @@ function watchForRole(identity){
           const timer=document.getElementById('phaseTimer');
           const existing=player?.answer||'';
           options.replaceChildren();
-          Object.entries(q.options||{}).forEach(([key,value])=>{
-            const wrap=document.createElement('div');wrap.className='option';
-            const btn=document.createElement('button');btn.type='button';btn.textContent=key+'. '+value;
-            if(existing===key)btn.classList.add('selected');
-            btn.disabled=roomStatus!=='ANSWERING'||!!existing;
-            btn.addEventListener('click',async()=>{
-              if(btn.disabled)return;
-              options.querySelectorAll('button').forEach(b=>b.disabled=true);
-              answerStatus.textContent='SUBMITTING YOUR ANSWER…';
-              try{
-                await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{answer:key,answeredAt:Date.now()});
-                answerStatus.textContent='ANSWER LOCKED • WAITING FOR OTHER PLAYERS';
-              }catch(e){answerStatus.textContent=e.message;options.querySelectorAll('button').forEach(b=>b.disabled=false)}
+          if(roomStatus==='ANSWERING' && !player?.eliminated){
+            Object.entries(q.options||{}).forEach(([key,value])=>{
+              const wrap=document.createElement('div');wrap.className='option';
+              const btn=document.createElement('button');btn.type='button';btn.textContent=key+'. '+value;
+              if(existing===key)btn.classList.add('selected');
+              btn.disabled=!!existing;
+              btn.addEventListener('click',async()=>{
+                if(btn.disabled)return;
+                options.querySelectorAll('button').forEach(b=>b.disabled=true);
+                answerStatus.textContent='SUBMITTING YOUR ANSWER…';
+                try{
+                  await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{answer:key,answeredAt:Date.now()});
+                  answerStatus.textContent='ANSWER LOCKED • WAITING FOR OTHER PLAYERS';
+                }catch(e){answerStatus.textContent=e.message;options.querySelectorAll('button').forEach(b=>b.disabled=false)}
+              });
+              wrap.appendChild(btn);options.appendChild(wrap);
             });
-            wrap.appendChild(btn);options.appendChild(wrap);
-          });
+          }else if(roomStatus==='VOTING'){
+            const candidates=await dbGet('qrRooms/'+room+'/votingCandidates',identity.idToken)||{};
+            const existingVote=player?.vote||'';
+            if(player?.eliminated){
+              const note=document.createElement('p');note.className='note';note.textContent='YOU HAVE BEEN ELIMINATED. You can watch, but cannot vote.';options.appendChild(note);
+            }else if(existingVote){
+              const candidate=candidates[existingVote];
+              const note=document.createElement('p');note.className='status';note.textContent='YOUR VOTE IS LOCKED'+(candidate?' • '+candidate.name:'')+'. WAITING FOR THE HOST TO LOCK VOTES.';options.appendChild(note);
+            }else{
+              Object.entries(candidates).forEach(([uid,candidate])=>{
+                if(uid===identity.uid)return;
+                const wrap=document.createElement('div');wrap.className='option vote-option';
+                const btn=document.createElement('button');btn.type='button';btn.textContent=(candidate.avatar||'👤')+'  '+(candidate.name||'PLAYER')+'  /  VOTE';
+                btn.addEventListener('click',async()=>{
+                  if(btn.disabled)return;
+                  options.querySelectorAll('button').forEach(b=>b.disabled=true);
+                  answerStatus.textContent='SUBMITTING SECRET VOTE…';
+                  try{
+                    await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{vote:uid,votedAt:Date.now()});
+                    answerStatus.textContent='VOTE LOCKED • YOU CANNOT CHANGE IT';
+                  }catch(e){answerStatus.textContent=e.message;options.querySelectorAll('button').forEach(b=>b.disabled=false)}
+                });
+                wrap.appendChild(btn);options.appendChild(wrap);
+              });
+            }
+          }
           const secret=document.getElementById('secretAnswer');
           if(privateAnswer){secret.textContent='YOUR SECRET ANSWER: '+privateAnswer+' — '+(q.options?.[privateAnswer]||'');secret.classList.remove('hidden')}else{secret.classList.add('hidden')}
           if(roomStatus==='DISCUSSION'){
@@ -164,8 +191,27 @@ function watchForRole(identity){
             const deadline=await dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken);
             const whole=Math.max(0,Math.ceil(((deadline||Date.now())-Date.now())/1000));
             timer.textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
-            phaseNote.textContent='Choose one answer before the 1-minute timer ends.';
-            answerStatus.textContent=existing?'ANSWER LOCKED • WAITING FOR OTHER PLAYERS':'TAP ONE ANSWER TO SUBMIT';
+            phaseNote.textContent=player?.eliminated?'You have been eliminated and cannot answer future questions.':'Choose one answer before the 1-minute timer ends.';
+            answerStatus.textContent=player?.eliminated?'ELIMINATED':existing?'ANSWER LOCKED • WAITING FOR OTHER PLAYERS':'TAP ONE ANSWER TO SUBMIT';
+          }else if(roomStatus==='VOTING'){
+            const deadline=await dbGet('qrRooms/'+room+'/voteDeadline',identity.idToken);
+            const whole=Math.max(0,Math.ceil(((deadline||Date.now())-Date.now())/1000));
+            timer.textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
+            phaseNote.textContent=player?.eliminated?'You have been eliminated and cannot vote.':'Vote privately for one other active player. You cannot vote for yourself, and your vote cannot be changed.';
+            answerStatus.textContent=player?.vote?'YOUR VOTE IS LOCKED':'SELECT ONE PLAYER TO EVICT';
+          }else if(roomStatus==='VOTE_RESULT'){
+            timer.textContent='VOTE RESULT';
+            const tied=await dbGet('qrRooms/'+room+'/voteTie',identity.idToken);
+            const eliminatedName=await dbGet('qrRooms/'+room+'/eliminatedPlayerName',identity.idToken);
+            const counts=await dbGet('qrRooms/'+room+'/voteCounts',identity.idToken)||{};
+            const candidates=await dbGet('qrRooms/'+room+'/votingCandidates',identity.idToken)||{};
+            const summary=Object.entries(counts).map(([uid,n])=>(candidates[uid]?.name||'PLAYER')+': '+n).join(' • ');
+            phaseNote.textContent=tied?'VOTE TIE — no one is eliminated. No revote.':'ELIMINATED: '+(eliminatedName||'PLAYER');
+            answerStatus.textContent=summary||'No votes were submitted.';
+          }else if(roomStatus==='CIVILIANS_WIN'||roomStatus==='IMPOSTOR_WIN'){
+            timer.textContent='GAME OVER';
+            phaseNote.textContent=roomStatus==='CIVILIANS_WIN'?'CIVILIANS WIN — all Impostors were eliminated or 12 tasks were completed.':'IMPOSTOR WINS — only one Civilian remains.';
+            answerStatus.textContent='THE GAME HAS ENDED. WAIT FOR THE HOST.';
           }else if(['TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
             timer.textContent='RESULT';
             const majority=await dbGet('qrRooms/'+room+'/majorityAnswer',identity.idToken)||'';
