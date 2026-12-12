@@ -41,7 +41,7 @@
     <p id="welcome"></p>
     <div id="roleReveal" class="role-reveal hidden">
       <small>YOUR SECRET ROLE</small>
-      <strong id="roleName">CIVILIAN</strong>
+      <strong id="roleName">INNOCENT</strong>
       <p id="roleDescription">Keep your role secret. Do not show your screen to other players.</p>
     </div>
     <section id="questionCard" class="question-card hidden"><div class="category" id="questionCategory"></div><h3 id="questionText"></h3><div id="questionOptions"></div><div id="secretAnswer" class="secret hidden"></div><div class="timer" id="phaseTimer">02:00</div><p class="note" id="phaseNote">Discuss the question with the group. Keep your screen private.</p><p class="status" id="answerStatus"></p></section>
@@ -174,10 +174,10 @@ function watchForRole(identity){
           const card=document.getElementById('roleReveal');
           card.classList.remove('hidden','impostor','civilian');
           card.classList.add(role==='IMPOSTOR'?'impostor':'civilian');
-          document.getElementById('waitingTitle').textContent=roomStatus==='ROLE_REVEAL'?'THE GAME HAS STARTED':roomStatus==='DISCUSSION'?'DISCUSSION PHASE':roomStatus==='ANSWERING'?'CHOOSE YOUR ANSWER':roomStatus==='TASK_SUCCESS'?'TASK SUCCESS':roomStatus==='TIE_RESULT'?'NO MAJORITY / TIE':roomStatus==='WRONG_ANSWER'?'TASK FAILED':roomStatus==='VOTING'?'EVICTION VOTING':roomStatus==='VOTE_RESULT'?'VOTE RESULT':roomStatus==='CIVILIANS_WIN'?'CIVILIANS WIN':roomStatus==='IMPOSTOR_WIN'?'IMPOSTOR WINS':'ANSWERS LOCKED';
+          document.getElementById('waitingTitle').textContent=roomStatus==='ROLE_REVEAL'?'THE GAME HAS STARTED':roomStatus==='DISCUSSION'?'DISCUSSION PHASE':roomStatus==='ANSWERING'?'CHOOSE YOUR ANSWER':roomStatus==='TASK_SUCCESS'?'TASK SUCCESS':roomStatus==='TIE_RESULT'?'NO MAJORITY / TIE':roomStatus==='WRONG_ANSWER'?'TASK FAILED':roomStatus==='VOTING'?'EVICTION VOTING':roomStatus==='VOTE_RESULT'?'VOTE RESULT':roomStatus==='CIVILIANS_WIN'?'INNOCENTS WIN':roomStatus==='IMPOSTOR_WIN'?'IMPOSTOR WINS':'ANSWERS LOCKED';
           document.getElementById('waitingMessage').classList.add('hidden');
-          document.getElementById('roleName').textContent=role==='IMPOSTOR'?'IMPOSTOR':'CIVILIAN';
-          document.getElementById('roleDescription').textContent=role==='IMPOSTOR'?'You are the Impostor. Keep your identity secret.':'You are a Civilian. Keep your identity secret.';
+          document.getElementById('roleName').textContent=role==='IMPOSTOR'?'IMPOSTOR':'INNOCENT';
+          document.getElementById('roleDescription').textContent=role==='IMPOSTOR'?'You are the Impostor. Keep your identity secret.':'You are an Innocent. Keep your identity secret.';
         }
       }
       if(['DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER','VOTING','VOTE_RESULT','CIVILIANS_WIN','IMPOSTOR_WIN'].includes(roomStatus)){
@@ -268,7 +268,7 @@ function watchForRole(identity){
             answerStatus.textContent=summary||'No votes were submitted.';
           }else if(roomStatus==='CIVILIANS_WIN'||roomStatus==='IMPOSTOR_WIN'){
             timer.textContent='GAME OVER';
-            phaseNote.textContent=roomStatus==='CIVILIANS_WIN'?'CIVILIANS WIN — all Impostors were eliminated or 12 tasks were completed.':'IMPOSTOR WINS — only one Civilian remains.';
+            phaseNote.textContent=roomStatus==='CIVILIANS_WIN'?'INNOCENTS WIN — all Impostors were eliminated or 15 tasks were completed.':'IMPOSTOR WINS — only one Civilian remains.';
             answerStatus.textContent='THE GAME HAS ENDED. WAIT FOR THE HOST.';
           }else if(['TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
             timer.textContent='RESULT';
@@ -278,7 +278,7 @@ function watchForRole(identity){
             const majorityText=majority?(majority+'. '+(q.options?.[majority]||'')):'No majority answer';
             const correctText=correct?(correct+'. '+(q.options?.[correct]||'')):'Unavailable';
             phaseNote.textContent=roomStatus==='TASK_SUCCESS'?'TASK SUCCESS — the majority answer is correct.':roomStatus==='TIE_RESULT'?'TIE — no majority, so this task does not count.':'TASK FAILED — the majority answer is incorrect.';
-            answerStatus.textContent='MAJORITY: '+majorityText+' • CORRECT: '+correctText+' • SUCCESSFUL TASKS: '+successfulTasks+'/12';
+            answerStatus.textContent='MAJORITY: '+majorityText+' • CORRECT: '+correctText+' • SUCCESSFUL TASKS: '+successfulTasks+'/15';
           }else{
             timer.textContent='00:00';
             phaseNote.textContent='The host has locked all answers for this question.';
