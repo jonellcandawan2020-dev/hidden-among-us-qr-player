@@ -80,14 +80,24 @@ async function join(){
     const identity=await anonymousIdentity();
     const hostUid=await dbGet('qrRooms/'+room+'/hostUid',identity.idToken);
     const roomStatus=await dbGet('qrRooms/'+room+'/status',identity.idToken);
-    if(!hostUid||roomStatus!=='LOBBY')throw new Error('This room is unavailable or the host has already started.');
-    const profile={name,avatar,joinedAt:Date.now(),online:true};
-    const write=await fetch(DB.databaseURL+'/qrRooms/'+room+'/players/'+identity.uid+'.json?auth='+encodeURIComponent(identity.idToken),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(profile)});
-    if(!write.ok)throw new Error('Could not join. The room may be full or closed.');
+    if(!hostUid||!roomStatus)throw new Error('This room is unavailable or has been closed.');
+    const playerPath='qrRooms/'+room+'/players/'+identity.uid;
+    const existing=await dbGet(playerPath,identity.idToken);
+    const allPlayers=await dbGet('qrRooms/'+room+'/players',identity.idToken)||{};
+    if(!existing && roomStatus!=='LOBBY')throw new Error('The game has already started. Only previously registered players can reconnect.');
+    if(!existing && Object.keys(allPlayers).length>=10)throw new Error('This room already has 10 players.');
+    const profile=existing
+      ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now(),kicked:false}
+      : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false};
+    await dbPatch(playerPath,identity.idToken,profile);
     document.getElementById('joinPanel').classList.add('hidden');
     document.getElementById('waitingPanel').classList.remove('hidden');
     document.getElementById('chosenAvatar').textContent=avatar;
-    document.getElementById('welcome').textContent='Welcome, '+name+'. Room '+room+'.';
+    const savedName=existing?.name||name;
+    const savedAvatar=existing?.avatar||avatar;
+    document.getElementById('chosenAvatar').textContent=savedAvatar;
+    document.getElementById('welcome').textContent='Welcome back, '+savedName+'. Room '+room+'. Your role and progress are preserved.';
+    startPlayerPresence(identity);
     watchForRole(identity);
   }catch(e){message(e.message||'Something went wrong. Please try again.');joinBtn.disabled=false}
 }
@@ -95,7 +105,20 @@ async function dbPatch(path,token,value){
   const r=await fetch(DB.databaseURL+'/'+path+'.json?auth='+encodeURIComponent(token),{
     method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)
   });
-  if(!r.ok)throw new Error('Your answer could not be submitted. Please try again.');
+  if(!r.ok)throw new Error('Your game update could not be saved. Please try again.');
+}
+let playerPresenceTimer=null;
+function startPlayerPresence(identity){
+  if(playerPresenceTimer)clearInterval(playerPresenceTimer);
+  const path='qrRooms/'+room+'/players/'+identity.uid;
+  const markOnline=()=>dbPatch(path,identity.idToken,{online:true,lastSeen:Date.now()}).catch(()=>{});
+  markOnline();
+  playerPresenceTimer=setInterval(markOnline,8000);
+  const markOffline=()=>fetch(DB.databaseURL+'/'+path+'.json?auth='+encodeURIComponent(identity.idToken),{
+    method:'PATCH',keepalive:true,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({online:false,lastSeen:Date.now()})
+  }).catch(()=>{});
+  window.addEventListener('pagehide',markOffline,{once:true});
 }
 let lastRenderedStatus='';
 function watchForRole(identity){
