@@ -121,7 +121,7 @@ async function dbPatch(path,token,value){
   const r=await fetch(DB.databaseURL+'/'+path+'.json?auth='+encodeURIComponent(token),{
     method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)
   });
-  if(!r.ok)throw new Error('Your game update could not be saved. Please try again.');
+  if(!r.ok){let details='';try{details=await r.text()}catch{}throw new Error('Your game update could not be saved (HTTP '+r.status+'). '+details.slice(0,180));}
 }
 let playerPresenceTimer=null;
 function startPlayerPresence(identity){
@@ -129,7 +129,7 @@ function startPlayerPresence(identity){
   const path='qrRooms/'+room+'/players/'+identity.uid;
   const markOnline=()=>dbPatch(path,identity.idToken,{online:true,lastSeen:Date.now()}).catch(()=>{});
   markOnline();
-  playerPresenceTimer=setInterval(markOnline,5000);
+  playerPresenceTimer=setInterval(markOnline,3000);
   const markOffline=()=>fetch(DB.databaseURL+'/'+path+'.json?auth='+encodeURIComponent(identity.idToken),{
     method:'PATCH',keepalive:true,headers:{'Content-Type':'application/json'},
     body:JSON.stringify({online:false,lastSeen:Date.now()})
