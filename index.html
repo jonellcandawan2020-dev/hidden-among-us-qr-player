@@ -82,10 +82,10 @@ async function join(){
     if(!hostUid||!roomStatus)throw new Error('This room is unavailable or has been closed.');
     const playerPath='qrRooms/'+room+'/players/'+identity.uid;
     const existing=await dbGet(playerPath,identity.idToken);
-    const allPlayers=await dbGet('qrRooms/'+room+'/players',identity.idToken)||{};
+    const playerCount=Number(await dbGet('qrRooms/'+room+'/playerCount',identity.idToken)||0);
     if(!existing && name.length<2)throw new Error('Please enter a name with at least 2 characters.');
     if(!existing && roomStatus!=='LOBBY')throw new Error('The game has already started. Only previously registered players can reconnect.');
-    if(!existing && Object.keys(allPlayers).length>=10)throw new Error('This room already has 10 players.');
+    if(!existing && playerCount>=10)throw new Error('This room already has 10 players.');
     const profile=existing
       ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now(),kicked:false}
       : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false};
