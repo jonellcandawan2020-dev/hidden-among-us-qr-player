@@ -131,9 +131,28 @@ function watchForRole(identity){
         document.getElementById('waitingMessage').textContent='The host has closed this room.';
         return;
       }
-      let player=null;
+      let player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
+      if(player?.kicked){
+          if(playerPresenceTimer){clearInterval(playerPresenceTimer);playerPresenceTimer=null;}
+          document.getElementById('waitingTitle').textContent='YOU HAVE BEEN REMOVED BY THE HOST';
+          document.getElementById('waitingMessage').classList.remove('hidden');
+          document.getElementById('waitingMessage').textContent='Scan the same room QR again to rejoin. Your player identity and game progress are saved.';
+          document.getElementById('questionCard').classList.add('hidden');
+          document.getElementById('roleReveal').classList.add('hidden');
+          lastPhase=roomStatus;
+          setTimeout(poll,1000);
+          return;
+        }
+      if(roomStatus==='PAUSED'){
+        document.getElementById('waitingTitle').textContent='Ⅱ GAME PAUSED';
+        document.getElementById('waitingMessage').classList.remove('hidden');
+        document.getElementById('waitingMessage').textContent='WAIT FOR RESUME • The host has temporarily paused this investigation. All players are on hold.';
+        document.getElementById('questionCard').classList.add('hidden');
+        lastPhase=roomStatus;
+        setTimeout(poll,1000);
+        return;
+      }
       if(['ROLE_REVEAL','DISCUSSION','ANSWERING','ANSWERS_LOCKED','TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER','VOTING','VOTE_RESULT','CIVILIANS_WIN','IMPOSTOR_WIN'].includes(roomStatus)){
-        player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
         if(player?.role){
           const role=String(player.role).toUpperCase();
           const card=document.getElementById('roleReveal');
