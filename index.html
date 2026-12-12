@@ -133,6 +133,7 @@ function watchForRole(identity){
       }
       let player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
       if(player?.kicked){
+          if(playerPresenceTimer){clearInterval(playerPresenceTimer);playerPresenceTimer=null;}
           document.getElementById('waitingTitle').textContent='YOU HAVE BEEN REMOVED BY THE HOST';
           document.getElementById('waitingMessage').classList.remove('hidden');
           document.getElementById('waitingMessage').textContent='Scan the same room QR again to rejoin. Your player identity and game progress are saved.';
