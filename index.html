@@ -74,7 +74,6 @@ async function dbGet(path,token){
 async function join(){
   if(!room||!/^[A-Z0-9]{4,8}$/.test(room)){message('Invalid room QR code. Ask the host for a new QR code.');return}
   const name=document.getElementById('playerName').value.trim();
-  if(name.length<2){message('Please enter a name with at least 2 characters.');return}
   joinBtn.disabled=true;message('CONNECTING TO THE GAME…');
   try{
     const identity=await anonymousIdentity();
@@ -84,6 +83,7 @@ async function join(){
     const playerPath='qrRooms/'+room+'/players/'+identity.uid;
     const existing=await dbGet(playerPath,identity.idToken);
     const allPlayers=await dbGet('qrRooms/'+room+'/players',identity.idToken)||{};
+    if(!existing && name.length<2)throw new Error('Please enter a name with at least 2 characters.');
     if(!existing && roomStatus!=='LOBBY')throw new Error('The game has already started. Only previously registered players can reconnect.');
     if(!existing && Object.keys(allPlayers).length>=10)throw new Error('This room already has 10 players.');
     const profile=existing
