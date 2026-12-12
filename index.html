@@ -85,7 +85,7 @@ async function dbGet(path,token){
 }
 async function join(){
   if(!room||!/^[A-Z0-9]{4,8}$/.test(room)){message('Invalid room QR code. Ask the host for a new QR code.');return}
-  const name=document.getElementById('playerName').value.trim();
+  let name=document.getElementById('playerName').value.trim();
   joinBtn.disabled=true;message('CONNECTING TO THE GAME…');
   try{
     const identity=await anonymousIdentity();
@@ -129,7 +129,7 @@ function startPlayerPresence(identity){
   const path='qrRooms/'+room+'/players/'+identity.uid;
   const markOnline=()=>dbPatch(path,identity.idToken,{online:true,lastSeen:Date.now()}).catch(()=>{});
   markOnline();
-  playerPresenceTimer=setInterval(markOnline,8000);
+  playerPresenceTimer=setInterval(markOnline,5000);
   const markOffline=()=>fetch(DB.databaseURL+'/'+path+'.json?auth='+encodeURIComponent(identity.idToken),{
     method:'PATCH',keepalive:true,headers:{'Content-Type':'application/json'},
     body:JSON.stringify({online:false,lastSeen:Date.now()})
