@@ -55,6 +55,17 @@ const room=new URLSearchParams(location.search).get('room')?.trim().toUpperCase(
 const codeEl=document.getElementById('roomCode'),statusEl=document.getElementById('status'),joinBtn=document.getElementById('joinButton');
 codeEl.textContent=room||'NO CODE';
 let avatar='🕵️';
+const savedProfileKey='hau_qr_profile_'+room;
+try{
+  const savedProfile=JSON.parse(localStorage.getItem(savedProfileKey)||'null');
+  if(savedProfile?.name){
+    document.getElementById('playerName').value=savedProfile.name;
+    avatar=savedProfile.avatar||avatar;
+    document.querySelectorAll('.avatar').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.trim()===avatar)));
+    joinBtn.textContent='REJOIN AS '+savedProfile.name.toUpperCase();
+    message('SAVED PLAYER FOUND • Your previous name and avatar are ready.');
+  }
+}catch{}
 document.querySelectorAll('.avatar').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.avatar').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');avatar=b.textContent.trim()}));
 function message(s){statusEl.textContent=s}
 async function anonymousIdentity(){
@@ -62,6 +73,7 @@ async function anonymousIdentity(){
   if(saved?.refreshToken){
     const refreshed=await fetch('https://securetoken.googleapis.com/v1/token?key='+DB.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:saved.refreshToken})});
     if(refreshed.ok){const x=await refreshed.json();const id={uid:x.user_id,idToken:x.id_token,refreshToken:x.refresh_token};localStorage.setItem('hau_qr_identity',JSON.stringify(id));return id}
+    throw new Error('Your saved player login expired. Please clear neither browser data nor app data; contact the host before creating a new player identity.');
   }
   const response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+DB.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
   if(!response.ok)throw new Error('Could not create a temporary player identity.');
@@ -82,6 +94,9 @@ async function join(){
     if(!hostUid||!roomStatus)throw new Error('This room is unavailable or has been closed.');
     const playerPath='qrRooms/'+room+'/players/'+identity.uid;
     const existing=await dbGet(playerPath,identity.idToken);
+    let savedProfile=null;try{savedProfile=JSON.parse(localStorage.getItem(savedProfileKey)||'null')}catch{}
+    if(existing?.name){name=existing.name;avatar=existing.avatar||avatar;}
+    else if(savedProfile?.name){name=savedProfile.name;avatar=savedProfile.avatar||avatar;}
     const playerCount=Number(await dbGet('qrRooms/'+room+'/playerCount',identity.idToken)||0);
     if(!existing && name.length<2)throw new Error('Please enter a name with at least 2 characters.');
     if(!existing && roomStatus!=='LOBBY')throw new Error('The game has already started. Only previously registered players can reconnect.');
@@ -90,6 +105,7 @@ async function join(){
       ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now(),kicked:false}
       : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false};
     await dbPatch(playerPath,identity.idToken,profile);
+    localStorage.setItem(savedProfileKey,JSON.stringify({name:existing?.name||name,avatar:existing?.avatar||avatar}));
     document.getElementById('joinPanel').classList.add('hidden');
     document.getElementById('waitingPanel').classList.remove('hidden');
     document.getElementById('chosenAvatar').textContent=avatar;
