@@ -139,6 +139,8 @@ function startPlayerPresence(identity){
   window.addEventListener('pagehide',markOffline,{once:true});
 }
 let lastRenderedStatus='';
+let answerSaveInProgress=false;
+let optimisticAnswer='';
 function watchForRole(identity){
   let lastPhase='';
   const poll=async()=>{
@@ -195,7 +197,8 @@ function watchForRole(identity){
           const phaseNote=document.getElementById('phaseNote');
           const answerStatus=document.getElementById('answerStatus');
           const timer=document.getElementById('phaseTimer');
-          const existing=player?.answer||'';
+          if(optimisticAnswer && player?.answer===optimisticAnswer)optimisticAnswer='';
+          const existing=optimisticAnswer||player?.answer||'';
           const spectator=document.getElementById('spectatorBanner');
           spectator.classList.toggle('hidden',!player?.eliminated);
           options.replaceChildren();
@@ -210,22 +213,29 @@ function watchForRole(identity){
               const wrap=document.createElement('div');wrap.className='option';
               const btn=document.createElement('button');btn.type='button';btn.textContent=key+'. '+value;
               if(existing===key)btn.classList.add('selected');
-              btn.disabled=roomStatus!=='ANSWERING';
+              btn.disabled=roomStatus!=='ANSWERING'||answerSaveInProgress;
               if(roomStatus==='ANSWERING')btn.addEventListener('click',async()=>{
-                if(btn.disabled)return;
-                const buttons=[...options.querySelectorAll('button')];
-                buttons.forEach(b=>b.disabled=true);
+                if(btn.disabled||answerSaveInProgress)return;
+                answerSaveInProgress=true;
+                [...options.querySelectorAll('button')].forEach(b=>b.disabled=true);
                 answerStatus.textContent='SAVING YOUR ANSWER…';
                 try{
-                  const deadline=Number(await dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken)||0);
-                  if(Date.now()>deadline)throw new Error('TIME EXPIRED • ANSWERS ARE LOCKED');
+                  const [deadline,status]=await Promise.all([
+                    dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken),
+                    dbGet('qrRooms/'+room+'/status',identity.idToken)
+                  ]);
+                  if(status!=='ANSWERING')throw new Error('ANSWERING PHASE HAS ENDED • ANSWERS ARE LOCKED');
+                  if(!deadline||Date.now()>Number(deadline))throw new Error('TIME EXPIRED • ANSWERS ARE LOCKED');
                   await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{answer:key,answeredAt:Date.now()});
+                  optimisticAnswer=key;
+                  answerSaveInProgress=false;
                   [...options.querySelectorAll('button')].forEach(b=>{
                     b.disabled=false;
                     b.classList.toggle('selected',b.textContent.trim().startsWith(key+'.'));
                   });
                   answerStatus.textContent='ANSWER SAVED: '+key+' • YOU MAY CHANGE IT UNTIL TIME EXPIRES';
                 }catch(e){
+                  answerSaveInProgress=false;
                   answerStatus.textContent=e.message||'Could not save answer.';
                   [...options.querySelectorAll('button')].forEach(b=>b.disabled=false);
                 }
