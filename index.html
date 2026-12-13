@@ -207,12 +207,21 @@ function watchForRole(identity){
               btn.disabled=roomStatus!=='ANSWERING';
               if(roomStatus==='ANSWERING')btn.addEventListener('click',async()=>{
                 if(btn.disabled)return;
+                const deadline=Number(await dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken)||0);
+                if(Date.now()>deadline){answerStatus.textContent='TIME EXPIRED • ANSWERS ARE LOCKED';options.querySelectorAll('button').forEach(b=>b.disabled=true);return;}
                 options.querySelectorAll('button').forEach(b=>b.disabled=true);
-                answerStatus.textContent='UPDATING YOUR ANSWER…';
+                answerStatus.textContent='SAVING YOUR ANSWER…';
                 try{
                   await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{answer:key,answeredAt:Date.now()});
-                  answerStatus.textContent='ANSWER SAVED • YOU CAN STILL CHANGE IT UNTIL TIME EXPIRES';
-                }catch(e){answerStatus.textContent=e.message;options.querySelectorAll('button').forEach(b=>b.disabled=false)}
+                  options.querySelectorAll('button').forEach(b=>{
+                    b.disabled=false;
+                    b.classList.toggle('selected',b.textContent.trim().startsWith(key+'.'));
+                  });
+                  answerStatus.textContent='ANSWER SAVED • YOU CAN CHANGE IT AGAIN UNTIL TIME EXPIRES';
+                }catch(e){
+                  answerStatus.textContent=e.message;
+                  options.querySelectorAll('button').forEach(b=>b.disabled=false);
+                }
               });
               wrap.appendChild(btn);options.appendChild(wrap);
             });
