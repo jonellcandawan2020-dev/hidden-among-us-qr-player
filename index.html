@@ -38,6 +38,7 @@
     <div class="big" id="chosenAvatar">🕵️</div>
     <h2 id="waitingTitle">YOU'RE IN THE LOBBY</h2>
     <p id="waitingMessage"><span class="pulse"></span>Waiting for the host to start the game.</p>
+    <section id="readyPanel" class="question-card"><div class="category">LOBBY CHECK-IN</div><h3 id="readyCount">0 / 0 PLAYERS READY</h3><button class="join" id="readyButton" type="button">MARK AS READY</button><p class="note" id="readyNote">Tell the host when you are ready to play.</p></section>
     <p id="welcome"></p>
     <div id="roleReveal" class="role-reveal hidden">
       <small>YOUR SECRET ROLE</small>
@@ -105,7 +106,7 @@ async function join(){
     if(!existing && playerCount>=10)throw new Error('This room already has 10 players.');
     const profile=existing
       ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now(),kicked:false}
-      : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false};
+      : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false,ready:false};
     await dbPatch(playerPath,identity.idToken,profile);
     localStorage.setItem(savedProfileKey,JSON.stringify({name:existing?.name||name,avatar:existing?.avatar||avatar}));
     document.getElementById('joinPanel').classList.add('hidden');
@@ -139,9 +140,21 @@ function startPlayerPresence(identity){
   window.addEventListener('pagehide',markOffline,{once:true});
 }
 let lastRenderedStatus='';
+let readyClickBusy=false;
 let answerSaveInProgress=false;
 let optimisticAnswer='';
 function watchForRole(identity){
+  const readyButton=document.getElementById('readyButton');
+  readyButton.addEventListener('click',async()=>{
+    if(readyClickBusy)return;
+    readyClickBusy=true;readyButton.disabled=true;
+    try{
+      const player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
+      const next=!Boolean(player?.ready);
+      await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{ready:next,readyAt:next?Date.now():0});
+    }catch(e){document.getElementById('readyNote').textContent=e.message||'Could not update readiness.';}
+    finally{readyClickBusy=false;readyButton.disabled=false;}
+  });
   let lastPhase='';
   const poll=async()=>{
     try{
@@ -163,6 +176,19 @@ function watchForRole(identity){
           setTimeout(poll,1000);
           return;
         }
+      const readyPanel=document.getElementById('readyPanel');
+      if(roomStatus==='LOBBY'){
+        readyPanel.classList.remove('hidden');
+        const roster=await dbGet('qrRooms/'+room+'/players',identity.idToken)||{};
+        const active=Object.values(roster).filter(p=>!p?.kicked);
+        const ready=active.filter(p=>p?.ready===true).length;
+        document.getElementById('readyCount').textContent=ready+' / '+active.length+' PLAYERS READY';
+        readyButton.textContent=player?.ready?'✓  YOU ARE READY  •  TAP TO CANCEL':'MARK AS READY';
+        readyButton.classList.toggle('ready-active',Boolean(player?.ready));
+        document.getElementById('readyNote').textContent=ready===active.length&&active.length>=2?'EVERYONE IS READY • WAITING FOR THE HOST TO START.':'Waiting for '+Math.max(0,active.length-ready)+' more player(s).';
+      }else{
+        readyPanel.classList.add('hidden');
+      }
       if(roomStatus==='PAUSED'){
         document.getElementById('waitingTitle').textContent='Ⅱ GAME PAUSED';
         document.getElementById('waitingMessage').classList.remove('hidden');
