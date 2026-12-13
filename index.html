@@ -14,7 +14,7 @@
     .room{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0b0a0e;border:1px solid #30242a;border-radius:12px;margin-bottom:20px}.room small{color:var(--muted);letter-spacing:.12em}.room strong{color:#ff6570;letter-spacing:.18em;font-size:18px}
     label{display:block;font-size:12px;color:#d7cbd0;letter-spacing:.1em;margin:17px 0 8px;font-weight:700}input{width:100%;padding:15px;border-radius:11px;border:1px solid #46333a;background:#0b0a0e;color:white;font-size:16px;outline:none}input:focus{border-color:var(--red)}
     .avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avatar{border:1px solid #46333a;border-radius:10px;background:#0d0b10;padding:10px 0;font-size:25px;cursor:pointer}.avatar[aria-pressed=true]{border:2px solid #ff4a58;background:#35151c}
-    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}.question-card{margin-top:18px;padding:20px 16px;border:1px solid #65404a;border-radius:14px;background:linear-gradient(145deg,#201820,#100e13);text-align:left}.question-card h3{font-size:19px;line-height:1.4;margin:10px 0 14px}.question-card .category{color:#ff6974;font-size:11px;letter-spacing:.18em;font-weight:800}.question-card .option{margin:7px 0}.question-card .option button{width:100%;padding:13px 12px;text-align:left;border:1px solid #3c3038;border-radius:9px;background:#0b0a0e;color:#f5edef;font-size:14px}.question-card .option button:disabled{opacity:.65}.question-card .option button.selected{border-color:#50d58a;background:#10251b}.question-card .vote-option button{border-color:#70414a;background:#21141a}.question-card .vote-option button:disabled{opacity:.7}.question-card .vote-option button.selected{border-color:#f0bd54;background:#352512}.question-card .secret{margin-top:14px;padding:12px;border:1px solid #e04451;border-radius:9px;background:#3b1018;color:#fff;font-weight:800}.timer{margin-top:14px;text-align:center;color:#ff6974;font-size:24px;font-weight:900;letter-spacing:.08em;transition:color .2s,text-shadow .2s}.timer.warning{color:#f0bd54;text-shadow:0 0 12px #f0bd5480}.timer.critical{color:#ff3548;text-shadow:0 0 16px #ff3548b0;animation:timerPulse .65s infinite alternate}.spectator-banner{margin-top:16px;padding:12px;border:1px solid #d39b38;border-radius:10px;background:#33250f;color:#ffe0a0;text-align:center;font-size:12px;font-weight:900;letter-spacing:.1em}.question-card.vote-reveal{border-color:#d8a94f;animation:voteReveal .72s cubic-bezier(.2,.8,.2,1) both}.question-card.vote-reveal h3{color:#f4d58a}@keyframes voteReveal{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}.winner-ceremony{border-color:#b58b39;background:radial-gradient(ellipse at 50% 0%,#493318,#151016 68%);text-align:center;animation:winnerEnter .8s ease both}.winner-ceremony h2{font-size:27px;letter-spacing:.08em;color:#f5d27a;margin:8px 0}.winner-ceremony .winner-reason{color:#f4e9d1;line-height:1.6}.winner-ceremony .winner-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.winner-ceremony .stat{padding:10px;border:1px solid #6a5430;border-radius:9px;background:#130f13}.winner-ceremony .stat strong{display:block;color:#f5d27a;font-size:20px}.winner-ceremony .stat span{font-size:10px;color:#c7bca9;letter-spacing:.1em}.final-roles{margin-top:16px;text-align:left}.final-roles .role-row{display:flex;justify-content:space-between;gap:10px;padding:9px;border-bottom:1px solid #48392b;font-size:13px}.final-roles .impostor-role{color:#ff6b76;font-weight:900}.final-roles .innocent-role{color:#69d99d;font-weight:900}@keyframes timerPulse{from{opacity:.72}to{opacity:1}}@keyframes winnerEnter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.join.ready-active{background:linear-gradient(90deg,#145b3b,#21885a)}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}.question-card{margin-top:18px;padding:20px 16px;border:1px solid #65404a;border-radius:14px;background:linear-gradient(145deg,#201820,#100e13);text-align:left}.question-card h3{font-size:19px;line-height:1.4;margin:10px 0 14px}.question-card .category{color:#ff6974;font-size:11px;letter-spacing:.18em;font-weight:800}.question-card .option{margin:7px 0}.question-card .option button{width:100%;padding:13px 12px;text-align:left;border:1px solid #3c3038;border-radius:9px;background:#0b0a0e;color:#f5edef;font-size:14px}.question-card .option button:disabled{opacity:.65}.question-card .option button.selected{border-color:#50d58a;background:#10251b}.question-card .vote-option button{border-color:#70414a;background:#21141a}.question-card .vote-option button:disabled{opacity:.7}.question-card .vote-option button.selected{border-color:#f0bd54;background:#352512}.question-card .secret{margin-top:14px;padding:12px;border:1px solid #e04451;border-radius:9px;background:#3b1018;color:#fff;font-weight:800}.timer{margin-top:14px;text-align:center;color:#ff6974;font-size:24px;font-weight:900;letter-spacing:.08em;transition:color .2s,text-shadow .2s}.timer.warning{color:#f0bd54;text-shadow:0 0 12px #f0bd5480}.timer.critical{color:#ff3548;text-shadow:0 0 16px #ff3548b0;animation:timerPulse .65s infinite alternate}.spectator-banner{margin-top:16px;padding:12px;border:1px solid #d39b38;border-radius:10px;background:#33250f;color:#ffe0a0;text-align:center;font-size:12px;font-weight:900;letter-spacing:.1em}.question-card.vote-reveal{border-color:#d8a94f;animation:voteReveal .72s cubic-bezier(.2,.8,.2,1) both}.question-card.vote-reveal h3{color:#f4d58a}@keyframes voteReveal{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}.winner-ceremony{border-color:#b58b39;background:radial-gradient(ellipse at 50% 0%,#493318,#151016 68%);text-align:center;animation:winnerEnter .8s ease both}.winner-ceremony h2{font-size:27px;letter-spacing:.08em;color:#f5d27a;margin:8px 0}.winner-ceremony .winner-reason{color:#f4e9d1;line-height:1.6}.winner-ceremony .winner-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.winner-ceremony .stat{padding:10px;border:1px solid #6a5430;border-radius:9px;background:#130f13}.winner-ceremony .stat strong{display:block;color:#f5d27a;font-size:20px}.winner-ceremony .stat span{font-size:10px;color:#c7bca9;letter-spacing:.1em}.final-roles{margin-top:16px;text-align:left}.final-roles .role-row{display:flex;justify-content:space-between;gap:10px;padding:9px;border-bottom:1px solid #48392b;font-size:13px}.final-roles .impostor-role{color:#ff6b76;font-weight:900}.final-roles .innocent-role{color:#69d99d;font-weight:900}@keyframes timerPulse{from{opacity:.72}to{opacity:1}}@keyframes winnerEnter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
   </style>
 </head>
 <body>
@@ -38,6 +38,7 @@
     <div class="big" id="chosenAvatar">🕵️</div>
     <h2 id="waitingTitle">YOU'RE IN THE LOBBY</h2>
     <p id="waitingMessage"><span class="pulse"></span>Waiting for the host to start the game.</p>
+    <section id="readyPanel" class="question-card"><div class="category">LOBBY CHECK-IN</div><h3 id="readyCount">0 / 0 PLAYERS READY</h3><button class="join" id="readyButton" type="button">MARK AS READY</button><p class="note" id="readyNote">Tell the host when you are ready to play.</p></section>
     <p id="welcome"></p>
     <div id="roleReveal" class="role-reveal hidden">
       <small>YOUR SECRET ROLE</small>
@@ -105,7 +106,7 @@ async function join(){
     if(!existing && playerCount>=10)throw new Error('This room already has 10 players.');
     const profile=existing
       ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now(),kicked:false}
-      : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false};
+      : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false,ready:false};
     await dbPatch(playerPath,identity.idToken,profile);
     localStorage.setItem(savedProfileKey,JSON.stringify({name:existing?.name||name,avatar:existing?.avatar||avatar}));
     document.getElementById('joinPanel').classList.add('hidden');
@@ -139,9 +140,21 @@ function startPlayerPresence(identity){
   window.addEventListener('pagehide',markOffline,{once:true});
 }
 let lastRenderedStatus='';
+let readyClickBusy=false;
 let answerSaveInProgress=false;
 let optimisticAnswer='';
 function watchForRole(identity){
+  const readyButton=document.getElementById('readyButton');
+  readyButton.addEventListener('click',async()=>{
+    if(readyClickBusy)return;
+    readyClickBusy=true;readyButton.disabled=true;
+    try{
+      const player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
+      const next=!Boolean(player?.ready);
+      await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{ready:next,readyAt:next?Date.now():0});
+    }catch(e){document.getElementById('readyNote').textContent=e.message||'Could not update readiness.';}
+    finally{readyClickBusy=false;readyButton.disabled=false;}
+  });
   let lastPhase='';
   const poll=async()=>{
     try{
@@ -163,6 +176,19 @@ function watchForRole(identity){
           setTimeout(poll,1000);
           return;
         }
+      const readyPanel=document.getElementById('readyPanel');
+      if(roomStatus==='LOBBY'){
+        readyPanel.classList.remove('hidden');
+        const roster=await dbGet('qrRooms/'+room+'/players',identity.idToken)||{};
+        const active=Object.values(roster).filter(p=>!p?.kicked);
+        const ready=active.filter(p=>p?.ready===true).length;
+        document.getElementById('readyCount').textContent=ready+' / '+active.length+' PLAYERS READY';
+        readyButton.textContent=player?.ready?'✓  YOU ARE READY  •  TAP TO CANCEL':'MARK AS READY';
+        readyButton.classList.toggle('ready-active',Boolean(player?.ready));
+        document.getElementById('readyNote').textContent=ready===active.length&&active.length>=2?'EVERYONE IS READY • WAITING FOR THE HOST TO START.':'Waiting for '+Math.max(0,active.length-ready)+' more player(s).';
+      }else{
+        readyPanel.classList.add('hidden');
+      }
       if(roomStatus==='PAUSED'){
         document.getElementById('waitingTitle').textContent='Ⅱ GAME PAUSED';
         document.getElementById('waitingMessage').classList.remove('hidden');
@@ -313,17 +339,18 @@ function watchForRole(identity){
             answerStatus.textContent=summary||'No votes were submitted.';
           }else if(roomStatus==='CIVILIANS_WIN'||roomStatus==='IMPOSTOR_WIN'){
             timer.textContent='GAME OVER';
-            phaseNote.textContent=roomStatus==='CIVILIANS_WIN'?'INNOCENTS WIN — all Impostors were eliminated or 15 tasks were completed.':'IMPOSTOR WINS — only one Civilian remains.';
+            phaseNote.textContent=roomStatus==='CIVILIANS_WIN'?'INNOCENTS WIN — all Impostors were eliminated or the required tasks were completed.':'IMPOSTOR WINS — only one Civilian remains.';
             answerStatus.textContent='THE GAME HAS ENDED. WAIT FOR THE HOST.';
           }else if(['TASK_SUCCESS','TIE_RESULT','WRONG_ANSWER'].includes(roomStatus)){
             timer.textContent='RESULT';
             const majority=await dbGet('qrRooms/'+room+'/majorityAnswer',identity.idToken)||'';
             const correct=await dbGet('qrRooms/'+room+'/revealedCorrectAnswer',identity.idToken)||'';
             const successfulTasks=await dbGet('qrRooms/'+room+'/successfulTasks',identity.idToken)||0;
+            const requiredTasks=Number(await dbGet('qrRooms/'+room+'/requiredTasks',identity.idToken)||15);
             const majorityText=majority?(majority+'. '+(q.options?.[majority]||'')):'No majority answer';
             const correctText=correct?(correct+'. '+(q.options?.[correct]||'')):'Unavailable';
             phaseNote.textContent=roomStatus==='TASK_SUCCESS'?'TASK SUCCESS — the majority answer is correct.':roomStatus==='TIE_RESULT'?'TIE — no majority, so this task does not count.':'TASK FAILED — the majority answer is incorrect.';
-            answerStatus.textContent='MAJORITY: '+majorityText+' • CORRECT: '+correctText+' • SUCCESSFUL TASKS: '+successfulTasks+'/15';
+            answerStatus.textContent='MAJORITY: '+majorityText+' • CORRECT: '+correctText+' • SUCCESSFUL TASKS: '+successfulTasks+'/'+requiredTasks;
           }else{
             timer.textContent='00:00';
             phaseNote.textContent='The host has locked all answers for this question.';
