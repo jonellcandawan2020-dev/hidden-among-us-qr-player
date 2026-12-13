@@ -200,6 +200,12 @@ function watchForRole(identity){
           spectator.classList.toggle('hidden',!player?.eliminated);
           options.replaceChildren();
           if((roomStatus==='DISCUSSION'||roomStatus==='ANSWERING') && !player?.eliminated){
+            options.style.display='block';
+            options.style.visibility='visible';
+            const answerHeading=document.createElement('div');
+            answerHeading.className='category';
+            answerHeading.textContent=roomStatus==='DISCUSSION'?'DISCUSSION • ALL POSSIBLE ANSWERS':'SELECT YOUR ANSWER';
+            options.appendChild(answerHeading);
             Object.entries(q.options||{}).forEach(([key,value])=>{
               const wrap=document.createElement('div');wrap.className='option';
               const btn=document.createElement('button');btn.type='button';btn.textContent=key+'. '+value;
@@ -207,20 +213,21 @@ function watchForRole(identity){
               btn.disabled=roomStatus!=='ANSWERING';
               if(roomStatus==='ANSWERING')btn.addEventListener('click',async()=>{
                 if(btn.disabled)return;
-                const deadline=Number(await dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken)||0);
-                if(Date.now()>deadline){answerStatus.textContent='TIME EXPIRED • ANSWERS ARE LOCKED';options.querySelectorAll('button').forEach(b=>b.disabled=true);return;}
-                options.querySelectorAll('button').forEach(b=>b.disabled=true);
+                const buttons=[...options.querySelectorAll('button')];
+                buttons.forEach(b=>b.disabled=true);
                 answerStatus.textContent='SAVING YOUR ANSWER…';
                 try{
+                  const deadline=Number(await dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken)||0);
+                  if(Date.now()>deadline)throw new Error('TIME EXPIRED • ANSWERS ARE LOCKED');
                   await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{answer:key,answeredAt:Date.now()});
-                  options.querySelectorAll('button').forEach(b=>{
+                  [...options.querySelectorAll('button')].forEach(b=>{
                     b.disabled=false;
                     b.classList.toggle('selected',b.textContent.trim().startsWith(key+'.'));
                   });
-                  answerStatus.textContent='ANSWER SAVED • YOU CAN CHANGE IT AGAIN UNTIL TIME EXPIRES';
+                  answerStatus.textContent='ANSWER SAVED: '+key+' • YOU MAY CHANGE IT UNTIL TIME EXPIRES';
                 }catch(e){
-                  answerStatus.textContent=e.message;
-                  options.querySelectorAll('button').forEach(b=>b.disabled=false);
+                  answerStatus.textContent=e.message||'Could not save answer.';
+                  [...options.querySelectorAll('button')].forEach(b=>b.disabled=false);
                 }
               });
               wrap.appendChild(btn);options.appendChild(wrap);
