@@ -199,19 +199,19 @@ function watchForRole(identity){
           const spectator=document.getElementById('spectatorBanner');
           spectator.classList.toggle('hidden',!player?.eliminated);
           options.replaceChildren();
-          if(roomStatus==='ANSWERING' && !player?.eliminated){
+          if((roomStatus==='DISCUSSION'||roomStatus==='ANSWERING') && !player?.eliminated){
             Object.entries(q.options||{}).forEach(([key,value])=>{
               const wrap=document.createElement('div');wrap.className='option';
               const btn=document.createElement('button');btn.type='button';btn.textContent=key+'. '+value;
               if(existing===key)btn.classList.add('selected');
-              btn.disabled=!!existing;
-              btn.addEventListener('click',async()=>{
+              btn.disabled=roomStatus!=='ANSWERING';
+              if(roomStatus==='ANSWERING')btn.addEventListener('click',async()=>{
                 if(btn.disabled)return;
                 options.querySelectorAll('button').forEach(b=>b.disabled=true);
-                answerStatus.textContent='SUBMITTING YOUR ANSWER…';
+                answerStatus.textContent='UPDATING YOUR ANSWER…';
                 try{
                   await dbPatch('qrRooms/'+room+'/players/'+identity.uid,identity.idToken,{answer:key,answeredAt:Date.now()});
-                  answerStatus.textContent='ANSWER LOCKED • WAITING FOR OTHER PLAYERS';
+                  answerStatus.textContent='ANSWER SAVED • YOU CAN STILL CHANGE IT UNTIL TIME EXPIRES';
                 }catch(e){answerStatus.textContent=e.message;options.querySelectorAll('button').forEach(b=>b.disabled=false)}
               });
               wrap.appendChild(btn);options.appendChild(wrap);
@@ -249,7 +249,7 @@ function watchForRole(identity){
             const whole=Math.max(0,Math.ceil(((deadline||Date.now())-Date.now())/1000));
             timer.textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
             timer.classList.toggle('warning',whole<=30&&whole>10);timer.classList.toggle('critical',whole<=10);
-            phaseNote.textContent='Discuss the question with the group. Answering opens when the 2-minute timer ends.';
+            phaseNote.textContent='Discuss the question and all four possible answers with the group. No answer can be submitted until the timer ends.';
             answerStatus.textContent='ANSWERING HAS NOT OPENED YET';
           }else if(roomStatus==='ANSWERING'){
             const deadline=await dbGet('qrRooms/'+room+'/answerDeadline',identity.idToken);
@@ -257,7 +257,7 @@ function watchForRole(identity){
             timer.textContent=String(Math.floor(whole/60)).padStart(2,'0')+':'+String(whole%60).padStart(2,'0');
             timer.classList.toggle('warning',whole<=30&&whole>10);timer.classList.toggle('critical',whole<=10);
             phaseNote.textContent=player?.eliminated?'You have been eliminated and cannot answer future questions.':'Choose one answer before the 1-minute timer ends.';
-            answerStatus.textContent=player?.eliminated?'ELIMINATED':existing?'ANSWER LOCKED • WAITING FOR OTHER PLAYERS':'TAP ONE ANSWER TO SUBMIT';
+            answerStatus.textContent=player?.eliminated?'ELIMINATED':existing?'ANSWER SAVED • YOU MAY CHANGE IT':'TAP AN ANSWER • YOU MAY CHANGE IT UNTIL TIME EXPIRES';
           }else if(roomStatus==='VOTING'){
             const deadline=await dbGet('qrRooms/'+room+'/voteDeadline',identity.idToken);
             const whole=Math.max(0,Math.ceil(((deadline||Date.now())-Date.now())/1000));
