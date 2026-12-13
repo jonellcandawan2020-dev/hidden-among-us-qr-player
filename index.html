@@ -99,6 +99,7 @@ async function join(){
     const playerPath='qrRooms/'+room+'/players/'+identity.uid;
     const existing=await dbGet(playerPath,identity.idToken);
     let savedProfile=null;try{savedProfile=JSON.parse(localStorage.getItem(savedProfileKey)||'null')}catch{}
+    if(existing?.kicked)throw new Error('YOU HAVE BEEN KICKED FROM THIS ROOM. REJOINING IS NOT ALLOWED.');
     if(existing?.name){name=existing.name;avatar=existing.avatar||avatar;}
     else if(savedProfile?.name){name=savedProfile.name;avatar=savedProfile.avatar||avatar;}
     const playerCount=Number(await dbGet('qrRooms/'+room+'/playerCount',identity.idToken)||0);
@@ -106,7 +107,7 @@ async function join(){
     if(!existing && roomStatus!=='LOBBY')throw new Error('The game has already started. Only previously registered players can reconnect.');
     if(!existing && playerCount>=10)throw new Error('This room already has 10 players.');
     const profile=existing
-      ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now(),kicked:false}
+      ? {online:true,lastSeen:Date.now(),reconnectedAt:Date.now()}
       : {name,avatar,joinedAt:Date.now(),online:true,lastSeen:Date.now(),reconnectedAt:0,kicked:false};
     await dbPatch(playerPath,identity.idToken,profile);
     localStorage.setItem(savedProfileKey,JSON.stringify({name:existing?.name||name,avatar:existing?.avatar||avatar}));
@@ -165,9 +166,9 @@ function watchForRole(identity){
       let player=await dbGet('qrRooms/'+room+'/players/'+identity.uid,identity.idToken);
       if(player?.kicked){
           if(playerPresenceTimer){clearInterval(playerPresenceTimer);playerPresenceTimer=null;}
-          document.getElementById('waitingTitle').textContent='YOU HAVE BEEN REMOVED BY THE HOST';
+          document.getElementById('waitingTitle').textContent='PERMANENTLY REMOVED BY THE HOST';
           document.getElementById('waitingMessage').classList.remove('hidden');
-          document.getElementById('waitingMessage').textContent='Scan the same room QR again to rejoin. Your player identity and game progress are saved.';
+          document.getElementById('waitingMessage').textContent='You have been kicked from this room. You cannot answer, vote, or rejoin this game.';
           document.getElementById('questionCard').classList.add('hidden');
           document.getElementById('roleReveal').classList.add('hidden');
           lastPhase=roomStatus;
@@ -226,7 +227,7 @@ function watchForRole(identity){
               const btn=document.createElement('button');btn.type='button';btn.textContent=key+'. '+value;
               if(existing===key)btn.classList.add('selected');
               btn.disabled=roomStatus!=='ANSWERING'||answerSaveInProgress;
-              if(roomStatus==='ANSWERING')btn.addEventListener('click',async()=>{
+              if(roomStatus==='ANSWERING'&&!player?.kicked&&!player?.eliminated)btn.addEventListener('click',async()=>{
                 if(btn.disabled||answerSaveInProgress)return;
                 answerSaveInProgress=true;
                 [...options.querySelectorAll('button')].forEach(b=>b.disabled=true);
