@@ -165,6 +165,7 @@
     <h2 id="waitingTitle">YOU'RE IN THE LOBBY</h2>
     <p id="waitingMessage"><span class="pulse"></span>Waiting for the host to start the game.</p>
     <p id="welcome"></p>
+    <p id="playerTitle" class="eyebrow" aria-live="polite"></p>
     <div id="lobbyReadyControls"><button class="ready-action not-ready" id="readyButton" type="button">✓  TAP WHEN READY</button><p class="ready-state" id="readyState">STATUS: NOT READY</p><p class="note">Tap READY when you are prepared. The host can start once every player is ready.</p></div>
     <div id="roleReveal" class="role-reveal hidden">
       <small>YOUR SECRET ROLE</small>
@@ -186,6 +187,8 @@ codeEl.textContent=room||'NO CODE';
 let avatar='🕵️';
 const avatarPhotoMap={'🕵️‍♂️':'./avatar_detective_man.jpg','🕵️‍♀️':'./avatar_detective_girl.jpg','👩':'./avatar_detective_woman.jpg'};
 function renderChosenAvatar(target,value){const src=avatarPhotoMap[value];target.classList.toggle('avatar-display-photo',!!src);if(src){const img=document.createElement('img');img.src=src;img.alt='Selected detective avatar';target.replaceChildren(img)}else target.textContent=value;}
+const playerTitles={'jonell':'THE MASTER DETECTIVE','athena':'THE SHADOW AGENT','judith':'THE MYSTERY QUEEN'};
+function renderPlayerTitle(name){const el=document.getElementById('playerTitle');const title=playerTitles[String(name||'').trim().toLowerCase()]||'';el.textContent=title;el.hidden=!title;}
 const savedProfileKey='hau_qr_profile_'+room;
 try{
   const savedProfile=JSON.parse(localStorage.getItem(savedProfileKey)||'null');
@@ -244,6 +247,7 @@ async function join(){
     const savedAvatar=existing?.avatar||avatar;
     renderChosenAvatar(document.getElementById('chosenAvatar'),savedAvatar);
     document.getElementById('welcome').textContent='Welcome back, '+savedName+'. Room '+room+'. Your role and progress are preserved.';
+    renderPlayerTitle(savedName);
     startPlayerPresence(identity);
     updateReadyUI(existing?.ready===true);
     document.getElementById("readyButton").addEventListener("click",()=>toggleReady(identity));
