@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0e">
-  <title>HIDDEN AMONG US — QR JOIN</title>
+  <meta name="theme-color" content="#050B18">
+  <title>HIDDEN AMONG US — QR PLAYER</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <style>
     :root{color-scheme:dark;--bg:#0a0a0e;--panel:#151219;--red:#dc2330;--muted:#aaa2aa;--line:#38252b}
@@ -16,10 +16,131 @@
     .avatars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.avatar{border:1px solid #46333a;border-radius:10px;background:#0d0b10;padding:10px 0;font-size:25px;cursor:pointer}.avatar[aria-pressed=true]{border:2px solid #ff4a58;background:#35151c}
     .join{width:100%;margin-top:23px;padding:16px;border:0;border-radius:11px;background:linear-gradient(90deg,#a91522,#e02b39);color:white;font-weight:900;letter-spacing:.12em;font-size:14px}.join:disabled{opacity:.55}.ready-action{width:100%;margin-top:18px;padding:17px;border:1px solid #3d9b69;border-radius:12px;background:linear-gradient(90deg,#145b38,#218b55);color:#fff;font-weight:900;letter-spacing:.12em;font-size:15px}.ready-action.not-ready{border-color:#bd8a37;background:linear-gradient(90deg,#63420f,#9b6818)}.ready-action:disabled{opacity:.55}.ready-state{margin:14px 0 0;padding:12px;border:1px solid #315b43;border-radius:10px;background:#10251b;color:#75e6a8;font-weight:800;font-size:13px;letter-spacing:.08em;text-align:center}.note,.status{font-size:12px;line-height:1.55;color:var(--muted);text-align:center;margin:14px 0 0}.status{color:#f1dce0;min-height:20px}.hidden{display:none!important}.waiting{text-align:center;padding:16px 4px}.waiting .big{font-size:52px}.waiting h2{letter-spacing:.08em}.waiting p{color:var(--muted);line-height:1.6}.pulse{width:9px;height:9px;background:#50d58a;border-radius:50%;display:inline-block;margin-right:7px;box-shadow:0 0 12px #50d58a}.role-reveal{margin-top:18px;padding:24px 14px;border-radius:14px;border:1px solid;text-align:center}.role-reveal.impostor{background:linear-gradient(145deg,#4a1018,#190b10);border-color:#f04452}.role-reveal.civilian{background:linear-gradient(145deg,#103d2b,#0b1712);border-color:#43d58a}.role-reveal small{letter-spacing:.2em;font-weight:800}.role-reveal strong{display:block;font-size:30px;letter-spacing:.12em;margin:12px 0}.role-reveal p{margin:0;color:#f5e9ec}.question-card{margin-top:18px;padding:20px 16px;border:1px solid #65404a;border-radius:14px;background:linear-gradient(145deg,#201820,#100e13);text-align:left}.question-card h3{font-size:19px;line-height:1.4;margin:10px 0 14px}.question-card .category{color:#ff6974;font-size:11px;letter-spacing:.18em;font-weight:800}.question-card .option{margin:7px 0}.question-card .option button{width:100%;padding:13px 12px;text-align:left;border:1px solid #3c3038;border-radius:9px;background:#0b0a0e;color:#f5edef;font-size:14px}.question-card .option button:disabled{opacity:.65}.question-card .option button.selected{border-color:#50d58a;background:#10251b}.question-card .vote-option button{border-color:#70414a;background:#21141a}.question-card .vote-option button:disabled{opacity:.7}.question-card .vote-option button.selected{border-color:#f0bd54;background:#352512}.question-card .secret{margin-top:14px;padding:12px;border:1px solid #e04451;border-radius:9px;background:#3b1018;color:#fff;font-weight:800}.timer{margin-top:14px;text-align:center;color:#ff6974;font-size:24px;font-weight:900;letter-spacing:.08em;transition:color .2s,text-shadow .2s}.timer.warning{color:#f0bd54;text-shadow:0 0 12px #f0bd5480}.timer.critical{color:#ff3548;text-shadow:0 0 16px #ff3548b0;animation:timerPulse .65s infinite alternate}.spectator-banner{margin-top:16px;padding:12px;border:1px solid #d39b38;border-radius:10px;background:#33250f;color:#ffe0a0;text-align:center;font-size:12px;font-weight:900;letter-spacing:.1em}.question-card.vote-reveal{border-color:#d8a94f;animation:voteReveal .72s cubic-bezier(.2,.8,.2,1) both}.question-card.vote-reveal h3{color:#f4d58a}@keyframes voteReveal{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}.winner-ceremony{border-color:#b58b39;background:radial-gradient(ellipse at 50% 0%,#493318,#151016 68%);text-align:center;animation:winnerEnter .8s ease both}.winner-ceremony h2{font-size:27px;letter-spacing:.08em;color:#f5d27a;margin:8px 0}.winner-ceremony .winner-reason{color:#f4e9d1;line-height:1.6}.winner-ceremony .winner-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}.winner-ceremony .stat{padding:10px;border:1px solid #6a5430;border-radius:9px;background:#130f13}.winner-ceremony .stat strong{display:block;color:#f5d27a;font-size:20px}.winner-ceremony .stat span{font-size:10px;color:#c7bca9;letter-spacing:.1em}.final-roles{margin-top:16px;text-align:left}.final-roles .role-row{display:flex;justify-content:space-between;gap:10px;padding:9px;border-bottom:1px solid #48392b;font-size:13px}.final-roles .impostor-role{color:#ff6b76;font-weight:900}.final-roles .innocent-role{color:#69d99d;font-weight:900}@keyframes timerPulse{from{opacity:.72}to{opacity:1}}@keyframes winnerEnter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
   </style>
+  <style id="electric-blue-edition">
+
+  /* ELECTRIC BLUE EDITION — visual-only layer; game logic and Firebase paths remain unchanged */
+  :root{
+    color-scheme:dark;
+    --bg:#050B18;--panel:#0C1730;--red:#E33B55;--muted:#AABBD2;--line:#1C4775;
+    --electric:#1677FF;--electric-deep:#075BD8;--cyan:#39D9FF;--white:#F4F8FF;
+  }
+  html{background:var(--bg);color-scheme:dark}
+  body{
+    background:
+      radial-gradient(ellipse at 50% -18%,#123c78 0%,#091a36 34%,transparent 66%),
+      radial-gradient(ellipse at 100% 100%,#09264a 0%,transparent 42%),
+      var(--bg);
+    color:var(--white);padding:22px 16px;
+  }
+  main{width:min(100%,460px)}
+  .eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.22em;text-shadow:0 0 14px #39d9ff55}
+  .brand{color:#fff;text-shadow:0 0 22px #1677ff75;letter-spacing:.055em}
+  .sub{color:#AABBD2;letter-spacing:.12em}
+  .panel{
+    background:linear-gradient(155deg,rgba(16,37,73,.97),rgba(7,17,37,.98));
+    border:1px solid #24558b;border-radius:20px;padding:22px;
+    box-shadow:0 18px 50px #0009,0 0 26px #1677ff16,inset 0 1px #ffffff0b;
+  }
+  .room{background:#071329;border:1px solid #24558b;border-radius:13px}
+  .room small{color:#AABBD2}
+  .room strong{color:var(--cyan);text-shadow:0 0 12px #39d9ff66}
+  label{color:#DCEBFF}
+  input{
+    min-height:50px;background:#061127;border:1px solid #285786;border-radius:12px;
+    color:#fff;transition:border-color .18s,box-shadow .18s;
+  }
+  input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #39d9ff20,0 0 18px #1677ff25}
+  .avatars{gap:9px}
+  .avatar{
+    min-height:48px;border:1px solid #285786;border-radius:12px;
+    background:linear-gradient(160deg,#10294d,#07152d);color:#fff;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+  }
+  .avatar:active{transform:scale(.96)}
+  .avatar[aria-pressed=true]{
+    border:2px solid var(--cyan);background:linear-gradient(145deg,#164c91,#0b2c59);
+    box-shadow:0 0 0 2px #39d9ff20,0 0 18px #1677ff55;
+  }
+  button{font-family:inherit;cursor:pointer;transition:filter .15s,transform .15s,box-shadow .15s}
+  button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  button:active:not(:disabled){transform:scale(.985);filter:brightness(1.12)}
+  button:disabled{cursor:not-allowed;opacity:.52}
+  .join{
+    width:100%;min-height:56px;margin-top:23px;padding:14px 24px;
+    border:1px solid #65b9ff;border-radius:14px;
+    background:linear-gradient(180deg,#3297ff 0%,#1677ff 48%,#075bd8 100%);
+    color:#fff;font-size:16px;font-weight:900;letter-spacing:.08em;
+    box-shadow:0 7px 18px #075bd84d,inset 0 1px #ffffff65,inset 0 -2px #003e9c66;
+  }
+  .ready-action{
+    width:100%;min-height:68px;margin-top:18px;padding:18px 24px;
+    border:1px solid #49edac;border-radius:16px;
+    background:linear-gradient(180deg,#2de99a 0%,#16bd76 52%,#078a58 100%);
+    color:#032719;font-size:18px;font-weight:900;letter-spacing:.06em;
+    box-shadow:0 7px 20px #0abf7950,inset 0 1px #ffffff85,inset 0 -2px #006b4555;
+  }
+  .ready-action.not-ready{
+    border-color:#55dfff;
+    background:linear-gradient(180deg,#32caff 0%,#1677ff 52%,#075bd8 100%);
+    color:#fff;box-shadow:0 7px 20px #075bd84d,inset 0 1px #ffffff70,inset 0 -2px #003e9c66;
+  }
+  .ready-state{
+    border:1px solid #247c61;border-radius:11px;background:#092b29;
+    color:#65efb0;padding:12px;font-weight:800;
+  }
+  .note,.status{color:#AABBD2}
+  .status{color:#DCEBFF}
+  .waiting h2{color:#F4F8FF;text-shadow:0 0 16px #1677ff40}
+  .pulse{background:#20C879;box-shadow:0 0 12px #20c879}
+  .role-reveal{border-radius:16px;background:linear-gradient(145deg,#10294d,#07152d)}
+  .role-reveal.civilian{background:linear-gradient(145deg,#0c493c,#081e24);border-color:#20c879}
+  .role-reveal.impostor{background:linear-gradient(145deg,#451523,#190d20);border-color:#E33B55}
+  .role-reveal small{color:#BFEAFF}
+  .question-card{
+    border:1px solid #28639d;border-radius:16px;
+    background:linear-gradient(145deg,#10294d,#08172f);
+    box-shadow:0 12px 32px #0005,inset 0 1px #ffffff09;
+  }
+  .question-card .category{color:var(--cyan)}
+  .question-card .option button{
+    width:100%;min-height:48px;padding:13px 16px;text-align:left;
+    border:1px solid #285786;border-radius:12px;
+    background:linear-gradient(160deg,#0c2040,#07142b);
+    color:#F4F8FF;font-size:14px;font-weight:650;
+  }
+  .question-card .option button:hover:not(:disabled){border-color:#39d9ff;box-shadow:0 0 14px #1677ff30}
+  .question-card .option button.selected{
+    border-color:#20c879;background:linear-gradient(145deg,#104735,#092b2a);
+    box-shadow:0 0 0 1px #20c87935;
+  }
+  .question-card .vote-option button{border-color:#3974ae;background:linear-gradient(160deg,#102d53,#091a35)}
+  .question-card .vote-option button.selected{border-color:#39d9ff;background:#10385a}
+  .question-card .secret{border:1px solid #39d9ff;background:#0b3150;color:#e8faff;border-radius:12px}
+  .timer{color:#39d9ff;text-shadow:0 0 14px #39d9ff50}
+  .timer.warning{color:#ffd166;text-shadow:0 0 12px #ffd16670}
+  .timer.critical{color:#ff526b;text-shadow:0 0 16px #ff526b90}
+  .spectator-banner{border:1px solid #e4b64f;background:#33280f;color:#ffe3a0;border-radius:12px}
+  .question-card.vote-reveal{border-color:#39d9ff}
+  .question-card.vote-reveal h3{color:#c8f5ff}
+  .winner-ceremony{border-color:#39d9ff;background:radial-gradient(ellipse at 50% 0%,#164c70,#0b1930 68%)}
+  .winner-ceremony h2{color:#9cecff}
+  .winner-ceremony .winner-reason{color:#d9edff}
+  .winner-ceremony .stat{border:1px solid #28639d;background:#091a33}
+  .winner-ceremony .stat strong{color:#8de8ff}
+  .winner-ceremony .stat span{color:#AABBD2}
+  .final-roles .role-row{border-bottom:1px solid #23466d}
+  .final-roles .impostor-role{color:#ff7183}
+  .final-roles .innocent-role{color:#4be5a0}
+  @media(max-width:380px){
+    body{padding:14px 10px}.panel{padding:18px}.avatars{gap:6px}
+    .avatar{font-size:22px;min-height:44px}
+  }
+
+  </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">THE RED FILE • PRIVATE SESSION</div>
+  <div class="eyebrow">ELECTRIC BLUE • PRIVATE SESSION</div>
   <h1 class="brand">HIDDEN AMONG US</h1>
   <p class="sub">PLAYER REGISTRATION</p>
   <section class="panel" id="joinPanel">
@@ -46,7 +167,7 @@
       <p id="roleDescription">Keep your role secret. Do not show your screen to other players.</p>
     </div>
     <div id="spectatorBanner" class="spectator-banner hidden">SPECTATOR MODE • You can watch, but cannot answer or vote.</div>
-    <section id="winnerCeremony" class="question-card winner-ceremony hidden"><div class="eyebrow">THE RED FILE • CASE CLOSED</div><h2 id="winnerTitle">INNOCENTS WIN</h2><p class="winner-reason" id="winnerReason"></p><div class="winner-stats" id="winnerStats"></div><div class="final-roles"><div class="category">FINAL ROLE REVEAL</div><div id="finalRoleList"></div></div></section>
+    <section id="winnerCeremony" class="question-card winner-ceremony hidden"><div class="eyebrow">ELECTRIC BLUE • CASE CLOSED</div><h2 id="winnerTitle">INNOCENTS WIN</h2><p class="winner-reason" id="winnerReason"></p><div class="winner-stats" id="winnerStats"></div><div class="final-roles"><div class="category">FINAL ROLE REVEAL</div><div id="finalRoleList"></div></div></section>
     <section id="questionCard" class="question-card hidden"><div class="category" id="questionCategory"></div><h3 id="questionText"></h3><div id="questionOptions"></div><div id="secretAnswer" class="secret hidden"></div><div class="timer" id="phaseTimer">02:00</div><p class="note" id="phaseNote">Discuss the question with the group. Keep your screen private.</p><p class="status" id="answerStatus"></p></section>
     <p class="note">Keep this page open. Do not close or refresh it while playing.</p>
   </section>
