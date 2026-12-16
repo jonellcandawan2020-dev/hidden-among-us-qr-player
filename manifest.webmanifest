@@ -4,7 +4,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a0a0e",
-  "theme_color": "#0a0a0e",
-  "description": "Join a HIDDEN AMONG US private game by scanning its QR code."
+  "background_color": "#050B18",
+  "theme_color": "#050B18",
+  "description": "Join a HIDDEN AMONG US private game by scanning the host QR code. Electric Blue edition."
 }
