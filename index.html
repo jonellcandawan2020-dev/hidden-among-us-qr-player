@@ -200,6 +200,32 @@ try{
     message('SAVED PLAYER FOUND • Your previous name and avatar are ready.');
   }
 }catch{}
+// HIDDEN AMONG US • subtle Electric Blue interaction sounds.
+let hauAudioContext=null;
+function playHauUiSound(isAvatar=false){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    if(!hauAudioContext)hauAudioContext=new AudioCtx();
+    if(hauAudioContext.state==='suspended')hauAudioContext.resume();
+    const ctx=hauAudioContext,now=ctx.currentTime;
+    (isAvatar?[740,1046]:[520]).forEach((freq,index)=>{
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),start=now+index*.055;
+      osc.type='sine';osc.frequency.setValueAtTime(freq,start);
+      gain.gain.setValueAtTime(.0001,start);
+      gain.gain.exponentialRampToValueAtTime(isAvatar?.065:.04,start+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.13);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(start);osc.stop(start+.15);
+    });
+  }catch(e){}
+}
+document.addEventListener('click',event=>{
+  const control=event.target.closest('button,[role="button"]');
+  if(control&&!control.disabled&&control.getAttribute('aria-disabled')!=='true'){
+    playHauUiSound(control.classList.contains('avatar'));
+  }
+},true);
 document.querySelectorAll('.avatar').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.avatar').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');avatar=b.dataset.avatar||b.textContent.trim()}));
 function message(s){statusEl.textContent=s}
 async function anonymousIdentity(){
