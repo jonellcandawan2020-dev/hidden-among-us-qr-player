@@ -1,5 +1,5 @@
-const CACHE='hau-qr-player-v10';
-const FILES=['./','./index.html','./firebase-config.js','./manifest.webmanifest'];
+const CACHE='hau-qr-player-electric-blue-v11';
+const FILES=["./","./index.html","./firebase-config.js","./manifest.webmanifest","./danger_exit.png","./danger_leave_room.png","./icon_back.png","./icon_close.png","./icon_info.png","./icon_settings.png","./icon_share.png","./primary_confirm.png","./primary_enter_continue.png","./primary_join_room.png","./primary_submit_name.png","./ready_not_ready.png","./ready_ready.png","./secondary_back.png","./secondary_cancel.png","./secondary_edit_name.png","./secondary_reconnect.png","./secondary_retry.png","./small_help.png","./small_info.png","./small_logs.png","./small_settings.png","./small_share.png","./small_stats.png","./state_disabled.png","./state_hover.png","./state_loading.png","./state_normal.png","./state_pressed.png","./state_success.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('hau-qr-player-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
